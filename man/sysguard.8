@@ -1,0 +1,90 @@
+.TH SYSGUARD 8 "December 2026" "sysguard 1.0.0" "System Administration"
+.SH NAME
+sysguard \- Linux system health and administration toolkit
+.SH SYNOPSIS
+.B sysguard
+[\fB\-c\fR \fIFILE\fR] [\fB\-\-no\-color\fR] [\fB\-\-no\-syslog\fR]
+\fICOMMAND\fR [\fIARGS\fR]
+.SH DESCRIPTION
+.B sysguard
+runs common administration checks on a Linux host: resource usage,
+account security, authentication logs, systemd services and backups.
+Warnings and critical findings are also sent to syslog with the tag
+\fBsysguard\fR, so they can be read with \fBjournalctl \-t sysguard\fR.
+.SH COMMANDS
+.TP
+.B health
+CPU load average, memory and swap, disk space and inode usage.
+.TP
+.B users
+Accounts with UID 0, empty or old passwords, human accounts with a login
+shell, sudo/wheel members, permissions of /etc/passwd, /etc/shadow and
+/etc/sudoers, world\-writable files in /etc and unusual SUID binaries.
+.TP
+.B logs
+Failed and successful SSH logins, IP addresses with many failures
+(possible brute force), targeted usernames, sudo usage and journal errors.
+.TP
+.B services
+Failed systemd units, units listed in WATCH_SERVICES, listening TCP ports
+and pending package updates (apt, dnf, yum or zypper).
+.TP
+.BR backup " [" create | list | verify | rotate | "restore \fIARCHIVE DIR\fR]"
+Create a compressed tar archive with a SHA\-256 checksum, list or verify
+archives, delete archives older than BACKUP_KEEP_DAYS, or extract one.
+.TP
+.B report
+Run every check and save the output in REPORT_DIR.
+.SH OPTIONS
+.TP
+.BR \-c ", " \-\-config " \fIFILE\fR"
+Read configuration from \fIFILE\fR.
+.TP
+.B \-\-no\-color
+Do not use colors.
+.TP
+.B \-\-no\-syslog
+Do not send findings to syslog.
+.SH EXIT STATUS
+.TP
+.B 0
+All checks passed.
+.TP
+.B 1
+At least one warning.
+.TP
+.B 2
+At least one critical problem, or a usage error.
+.SH FILES
+.TP
+.I /etc/sysguard/sysguard.conf
+Configuration file (bash syntax).
+.TP
+.I /var/log/sysguard/
+Saved reports.
+.TP
+.I /var/backups/sysguard/
+Default backup location.
+.SH ENVIRONMENT
+.TP
+.B SYSGUARD_CONF
+Alternative configuration file.
+.TP
+.B AUTH_LOG
+Read authentication messages from this file instead of auto\-detecting.
+.TP
+.B NO_COLOR
+Disable colors when set.
+.SH EXAMPLES
+.nf
+sudo sysguard health
+sudo sysguard backup create
+sysguard backup list
+sudo AUTH_LOG=/var/log/auth.log.1 sysguard logs
+.fi
+.SH SEE ALSO
+.BR systemctl (1),
+.BR journalctl (1),
+.BR crontab (5),
+.BR tar (1),
+.BR df (1)

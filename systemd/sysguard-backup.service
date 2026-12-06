@@ -1,0 +1,12 @@
+[Unit]
+Description=sysguard backup with rotation
+Documentation=man:sysguard(8)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/sysguard --no-color backup create
+SuccessExitStatus=1
+Nice=19
+IOSchedulingClass=idle
+PrivateTmp=true
+NoNewPrivileges=true

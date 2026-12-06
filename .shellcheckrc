@@ -1,0 +1,5 @@
+# Follow "source" statements relative to each script
+source-path=SCRIPTDIR
+external-sources=true
+# SC2001: sed is clearer than ${var//} for multi-line indenting
+disable=SC2001

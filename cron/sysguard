@@ -1,0 +1,14 @@
+# /etc/cron.d/sysguard - alternative to the systemd timers (use one or the other)
+#
+# m  h  dom mon dow  user  command
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Nightly backup at 02:30
+30 2  *   *   *    root  sysguard --no-color backup create >> /var/log/sysguard/backup.log 2>&1
+
+# Daily health report at 07:00
+0  7  *   *   *    root  sysguard --no-color report > /dev/null 2>&1
+
+# Check for SSH brute force every hour (warnings go to syslog)
+5  *  *   *   *    root  sysguard --no-color logs > /dev/null 2>&1

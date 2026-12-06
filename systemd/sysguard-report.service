@@ -1,0 +1,17 @@
+[Unit]
+Description=sysguard daily system health report
+Documentation=man:sysguard(8)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/sysguard --no-color report
+# Exit code 1 means "warnings found", which is not a service failure
+SuccessExitStatus=1 2
+Nice=10
+IOSchedulingClass=idle
+# Basic hardening: the report only needs to write in /var/log/sysguard
+ProtectSystem=full
+ProtectHome=read-only
+PrivateTmp=true
+NoNewPrivileges=true

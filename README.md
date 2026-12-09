@@ -10,7 +10,7 @@ logs for SSH brute-force attacks, watches systemd services and makes rotated, ve
 It can run by hand, from **cron**, or from **systemd timers**, and it reports problems to
 **syslog/journald**.
 
-I built it as a practical project after completing **LPIC-1**, to use the exam topics
+I built it as a practical project while preparing for **LPIC-1**, to use the exam topics
 (shell scripting, users and permissions, processes, filesystems, logging, scheduling,
 systemd and package management) together in a real tool.
 
